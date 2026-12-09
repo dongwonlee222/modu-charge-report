@@ -113,15 +113,6 @@
     <div class="footer"><button class="btn primary" type="button" id="start">충전권 신청하기</button></div>
   </section>
 
-  <section id="login" hidden aria-labelledby="login-title">
-    <div class="section stack">
-      <h1 id="login-title" tabindex="-1">모두의충전 로그인</h1>
-      <p>기존 회원은 앱 계정으로 로그인하고, 신규 회원은 가입해 주세요.</p>
-      <p class="hint">이 시안에서 아래 버튼을 누르면 로그인 완료 이후의 신청 화면을 볼 수 있습니다.</p>
-      <button class="btn primary" type="button" id="login-complete">로그인 완료로 시연</button>
-    </div>
-  </section>
-
   <section id="application" hidden aria-labelledby="application-title">
     <div class="section">
       <h1 id="application-title" tabindex="-1">충전권 신청</h1>
@@ -174,17 +165,14 @@
     thirty: { points: '30만 포인트', price: '269,900원' }
   };
   const byId = id => document.getElementById(id);
-  const screens = ['event', 'login', 'application', 'complete'];
-  const previous = { login: 'event', application: 'event', complete: 'event' };
+  const screens = ['event', 'application', 'complete'];
   const dialog = byId('login-dialog');
   const payer = byId('payer-name');
   let loggedIn = false;
-  let current = 'event';
 
   function show(screen) {
     for (const id of screens) byId(id).hidden = id !== screen;
     byId('back').hidden = screen === 'event';
-    current = screen;
     byId(screen).querySelector('h1').focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
@@ -209,13 +197,11 @@
     }
   });
   dialog.addEventListener('close', () => {
-    if (dialog.returnValue === 'login') show('login');
-  });
-  byId('login-complete').addEventListener('click', () => {
+    if (dialog.returnValue !== 'login') return;
     loggedIn = true;
     openApplication();
   });
-  byId('back').addEventListener('click', () => show(previous[current]));
+  byId('back').addEventListener('click', () => show('event'));
   byId('home').addEventListener('click', () => show('event'));
   payer.addEventListener('input', () => payer.setCustomValidity(''));
 
