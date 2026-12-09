@@ -61,6 +61,7 @@
   .summary div { display: flex; justify-content: space-between; gap: 10px; }
   .summary dt { color: var(--muted); }
   .summary dd { margin: 0; font-weight: 700; text-align: right; }
+  .summary .phone-number { white-space: nowrap; }
   .steps { margin: 0; padding-left: 20px; }
   .steps li + li { margin-top: 6px; }
   .field { display: grid; gap: 5px; margin-top: 17px; }
@@ -134,7 +135,7 @@
       <dl class="summary">
         <div><dt>선택한 충전권</dt><dd id="selected-points"></dd></div>
         <div><dt>입금할 금액</dt><dd id="selected-price"></dd></div>
-        <div><dt>등록 휴대폰 번호 (예시)</dt><dd>010-0000-0000</dd></div>
+        <div><dt>휴대폰 (예시)</dt><dd class="phone-number">010-0000-0000</dd></div>
       </dl>
       <p class="hint account-hint">이 번호로 입금 안내와 완료 문자를 보내고, 이 번호가 등록된 계정에 포인트를 적립합니다.</p>
       <form id="request">
